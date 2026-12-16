@@ -105,7 +105,7 @@ Customer Support • Secure Checkout<br>
 const SUPABASE_URL='https://cqcpcbnaksflazdihhfo.supabase.co';
 const SUPABASE_KEY='sb_publishable_HiuC0McqxunYtO7OLkJnLQ_TJRCiQwC';
 
-const items=[
+let items = [
 {id:1,name:'Digital E-books',cat:'digital',icon:'📘',desc:'Useful digital guides and educational resources.',ngn:2000,usdt:1.5},
 {id:2,name:'Software & Tools',cat:'software',icon:'💻',desc:'Discover useful software and productivity tools.',ngn:3500,usdt:2.5},
 {id:3,name:'Website Templates',cat:'templates',icon:'🎨',desc:'Customizable templates for your projects.',ngn:5000,usdt:3.5},
@@ -178,6 +178,40 @@ alert('Thank you! Checkout is being configured. Your order has not been charged 
 }
 
 render();
+  async function loadProducts(){
+  const response = await fetch(
+    SUPABASE_URL + '/rest/v1/products?select=*&active=eq.true',
+    {
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: 'Bearer ' + SUPABASE_KEY
+      }
+    }
+  );
+
+  if (!response.ok) {
+    console.error('Could not load products:', await response.text());
+    return;
+  }
+
+  const products = await response.json();
+
+  if (products.length > 0) {
+    items = products.map(p => ({
+      id: p.id,
+      name: p.name,
+      description: p.description,
+      price: Number(p.price),
+      usdt: Number(p.price_usdt),
+      category: p.category,
+      image: p.image_url || ''
+    }));
+
+    render();
+  }
+}
+
+loadProducts();
 </script>
 </body>
 </html>
