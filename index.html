@@ -116,16 +116,20 @@ let items = [
 
 let selectedCategory='all';
 
+
 function card(item){
 return `<article class="card">
-<div class="pic">${item.icon}</div>
+<div class="pic">
+${item.image ? `<img src="${item.image}" alt="${item.name}" style="width:100%;height:100%;object-fit:cover;">` : ''}
+</div>
 <h3>${item.name}</h3>
 <p>${item.desc}</p>
-<div class="price">₦${item.ngn.toLocaleString('en-NG')}</div>
+<div class="price">₦${Number(item.ngn || 0).toLocaleString('en-NG')}</div>
 <div class="crypto">${item.usdt} USDT (BEP20)</div>
 <button class="view" onclick="openProduct(${item.id})">VIEW PRODUCT</button>
 </article>`;
 }
+
 
 function render(){
 let q=document.getElementById('search').value.toLowerCase();
@@ -198,15 +202,14 @@ render();
 
   if (products.length > 0) {
     items = products.map(p => ({
-      id: p.id,
-      name: p.name,
-      description: p.description,
-      price: Number(p.price),
-      usdt: Number(p.price_usdt),
-      category: p.category,
-      image: p.image_url || ''
-    }));
-
+  id: p.id,
+  name: p.name,
+  desc: p.description,
+  ngn: Number(p.price),
+  usdt: Number(p.price_usdt),
+  cat: p.category,
+  image: p.image_url || ''
+}));
     render();
   }
 }
